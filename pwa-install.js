@@ -2,6 +2,7 @@
   var appName = document.body.getAttribute("data-app-name");
   var button = document.querySelector("[data-pwa-install]");
   var progressPanel = document.querySelector("[data-progress-panel]");
+  var downloadMessage = document.querySelector("[data-download-message]");
   var progress = document.querySelector("[data-progress]");
   var status = document.querySelector("[data-install-status]");
   var installPrompt = null;
@@ -35,6 +36,7 @@
   function finishInstallation() {
     installed = true;
     installPrompt = null;
+    downloadMessage.hidden = true;
     stopTimer();
     progressPanel.hidden = false;
     progress.value = 100;
@@ -44,6 +46,7 @@
 
   function showManualInstructions() {
     progressPanel.hidden = false;
+    downloadMessage.hidden = true;
     progress.value = 0;
     status.textContent = /Android/i.test(navigator.userAgent || "")
       ? "Abre el menú de Chrome y elige “Instalar aplicación” o “Añadir a pantalla de inicio”."
@@ -65,6 +68,7 @@
 
     if (!window.isSecureContext) {
       progressPanel.hidden = false;
+      downloadMessage.hidden = true;
       progress.value = 0;
       status.textContent = "La instalación requiere HTTPS. En pruebas locales, usa localhost.";
       return;
@@ -88,17 +92,20 @@
           return;
         }
         if (choice.outcome === "accepted") {
+          downloadMessage.hidden = false;
           phase = "Instalación aceptada; esperando que el navegador la termine.";
           updateElapsedTime();
           return;
         }
         stopTimer();
+        downloadMessage.hidden = true;
         progress.value = 0;
         button.disabled = false;
         status.textContent = "Instalación cancelada. Puedes volver a intentarlo.";
       }).catch(function(error) {
         console.error("No se pudo completar la instalación:", error);
         stopTimer();
+        downloadMessage.hidden = true;
         progress.value = 0;
         button.disabled = false;
         status.textContent = "No se pudo abrir la instalación. Usa el menú del navegador.";
@@ -106,6 +113,7 @@
     } catch (error) {
       console.error("No se pudo abrir la instalación:", error);
       stopTimer();
+      downloadMessage.hidden = true;
       progress.value = 0;
       button.disabled = false;
       status.textContent = "No se pudo abrir la instalación. Usa el menú del navegador.";
@@ -115,6 +123,7 @@
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register("/service-worker.js").catch(function(error) {
       console.error("No se pudo registrar el Service Worker:", error);
+      downloadMessage.hidden = true;
       progressPanel.hidden = false;
       status.textContent = "No se pudo preparar la aplicación sin conexión. Comprueba HTTPS y vuelve a cargar.";
     });
