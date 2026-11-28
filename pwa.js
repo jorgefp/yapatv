@@ -1,5 +1,6 @@
 (function() {
   var promptEvent = null;
+  var isAndroid = /Android/i.test(navigator.userAgent || "");
   var buttons = document.querySelectorAll("[data-pwa-install]");
   var statuses = document.querySelectorAll("[data-pwa-status]");
 
@@ -32,18 +33,29 @@
       }
 
       if (!promptEvent) {
-        showStatus("Si no aparece el aviso, abre el menú de tu navegador y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.");
+        showStatus(isAndroid
+          ? "Abre el menú de Chrome y elige “Instalar aplicación” o “Añadir a pantalla de inicio”."
+          : "Abre el menú del navegador y elige “Instalar YAPA Tv” (Chrome) o “Aplicaciones > Instalar este sitio como aplicación” (Edge).");
         return;
       }
 
       var installPrompt = promptEvent;
       promptEvent = null;
-      installPrompt.prompt();
-      installPrompt.userChoice.then(function(choice) {
-        showStatus(choice.outcome === "accepted"
-          ? "Instalación iniciada."
-          : "Instalación cancelada. Puedes intentarlo de nuevo desde este botón.");
-      });
+      try {
+        Promise.resolve(installPrompt.prompt()).then(function() {
+          return installPrompt.userChoice;
+        }).then(function(choice) {
+          showStatus(choice.outcome === "accepted"
+            ? "Instalación iniciada."
+            : "Instalación cancelada. Puedes intentarlo de nuevo desde este botón.");
+        }).catch(function(error) {
+          console.error("No se pudo completar la instalación:", error);
+          showStatus("No se pudo abrir la instalación. Usa el menú del navegador para instalar YAPA Tv.");
+        });
+      } catch (error) {
+        console.error("No se pudo abrir la instalación:", error);
+        showStatus("No se pudo abrir la instalación. Usa el menú del navegador para instalar YAPA Tv.");
+      }
     });
   });
 
