@@ -137,9 +137,8 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 <main id="inicio">
 <section class="dlb vand"><div class="wrap">
 <h1>Descarga YapaTV en tu celular</h1>
-<a class="btn big" data-apk="android" aria-disabled="true" href="#inicio" onclick="return false">Descargar para Android</a>
-<p class="nota" data-nota="android">Disponible desde el lanzamiento, el 1 de diciembre de 2026.</p>
-<div class="dcard"><h3>Instálala en 3 pasos</h3><ol><li>Toca el botón amarillo. Si aparece un aviso, elige <b>Descargar de todas formas</b>.</li><li>Abre el archivo y pulsa <b>Instalar</b>. Si el celular lo pide, permite instalar desde tu navegador.</li><li>Abre YapaTV y elige tu canal.</li></ol></div>
+<button class="btn big" type="button" data-pwa-install>Descargar para Android</button>
+<p class="nota" data-pwa-status role="status" aria-live="polite"></p>
 <a class="mas" href="#que-es">Conoce más sobre YapaTV ↓</a>
 </div></section>
 <section class="dlb vtv"><div class="wrap">
@@ -155,8 +154,8 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 <div class="badges"><span class="badge">En construcción</span><span class="badge b">Hecho en Oruro, Bolivia</span></div>
 <h1>La tele boliviana en vivo, en tu bolsillo</h1>
 <p>Canales legales, sin antena, con bajo consumo y funcionando con internet móvil.</p>
-<div class="vpc"><div class="cta"><a class="btn" data-apk="android" aria-disabled="true" href="#inicio" onclick="return false">Descargar para Android</a><a class="btn azul" data-apk="tv" aria-disabled="true" href="#inicio" onclick="return false">Descargar para Android TV</a></div>
-<p class="auto" data-nota="todos">Los APK estarán disponibles desde el lanzamiento, el 1 de diciembre.</p></div>
+<div class="vpc"><div class="cta"><button class="btn" type="button" data-pwa-install>Descargar para Android</button><a class="btn azul" data-apk="tv" aria-disabled="true" href="#inicio" onclick="return false">Descargar para Android TV</a></div>
+<p class="auto" data-pwa-status role="status" aria-live="polite"></p></div>
 </div>
 <div class="panel"><h2>Lanzamiento oficial</h2><div class="pill">1 de diciembre de 2026</div>
 <div class="count" role="timer" aria-live="off"><div><b id="d">--</b><span>días</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div></div></div>
@@ -220,6 +219,7 @@ enviar("f1","Solicitud de canal - YapaTV");enviar("f2","Contacto - YapaTV");
 </script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 <script>if(document.documentElement.getAttribute("data-vista")==="tv"){var tb=document.querySelector(".vtv [data-apk]");if(tb&&tb.focus)tb.focus();}</script>
 </body>
 </html>
