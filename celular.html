@@ -9,15 +9,15 @@
 <style>
 html,body{width:100%;height:100%;margin:0}
 body{display:grid;place-items:center;background:#E9F5FF;color:#0B2A4A;font:700 2rem system-ui,sans-serif}
-h1{margin:0}
-.install-panel{position:fixed;right:16px;bottom:16px;left:16px;max-width:480px;margin:auto;padding:20px;border-radius:20px;background:#fff;box-shadow:0 4px 24px #0B2A4A22;font:400 16px/1.5 system-ui,sans-serif}
+h1{display:none;margin:0}
+.install-panel{width:calc(100% - 32px);max-width:480px;margin:auto;padding:20px;border-radius:20px;background:#fff;box-shadow:0 4px 24px #0B2A4A22;font:400 16px/1.5 system-ui,sans-serif}
 .install-panel h2{margin:0 0 8px;font-size:20px}
 .install-panel p{margin:0 0 12px}
 .install-panel button{width:100%;padding:12px 16px;border:0;border-radius:12px;background:#F4D531;color:#0B2A4A;font:700 16px system-ui,sans-serif;cursor:pointer}
 .install-progress{margin-top:12px}
 .install-progress progress{width:100%;height:18px}
 .install-progress small{display:block;color:#40566d}
-@media (display-mode:standalone){.install-panel{display:none}}
+@media (display-mode:standalone){h1{display:block}.install-panel{display:none}}
 </style>
 </head>
 <body data-app-name="YAPA Tv Celular">
