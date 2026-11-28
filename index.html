@@ -13,6 +13,7 @@ document.documentElement.setAttribute("data-vista",m?m[1]:(tv?"tv":(an?"android"
 <title>YapaTV · La tele boliviana en vivo</title>
 <meta name="description" content="Canales bolivianos legales en vivo, sin antena y con poco consumo de datos. Hecho en Oruro, Bolivia.">
 <meta name="theme-color" content="#2087E7">
+<link rel="manifest" href="/manifest-celular.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -143,11 +144,12 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 <h2>Descargas</h2>
 <div class="descarga-opciones">
 <button class="btn" type="button" data-tv-apk>Descarga para Android Tv</button>
-<a class="btn" href="/celular">Descarga para Celular</a>
+<button class="btn" type="button" data-cellular-install>Descarga para Celular</button>
 <a class="btn" href="/computadora">Descarga para Computadora</a>
 </div>
 <p class="auto" data-tv-apk-status role="status" aria-live="polite"></p>
-<p class="auto">La APK para Android Tv estará disponible próximamente. Para celular y computadora, elige una versión y luego pulsa Instalar en su pantalla.</p>
+<p class="auto" data-cellular-install-status role="status" aria-live="polite"></p>
+<p class="auto">La APK para Android Tv estará disponible próximamente. La instalación en celular se solicita desde este botón; para computadora, elige su versión y sigue las instrucciones del navegador.</p>
 </div></section>
 <div class="hero"><div class="wrap">
 <div>
