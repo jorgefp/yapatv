@@ -1,10 +1,10 @@
-var CACHE_NAME = "yapatv-pwa-v2";
-var APP_PATH = "/app";
+var CACHE_NAME = "yapatv-pwa-v3";
+var APP_PATHS = ["/app", "/celular", "/computadora"];
 
 self.addEventListener("install", function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return cache.add(APP_PATH);
+      return cache.addAll(APP_PATHS);
     })
   );
   self.skipWaiting();
@@ -28,21 +28,22 @@ self.addEventListener("fetch", function(event) {
   var request = event.request;
   var url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname !== APP_PATH) {
+  if (request.method !== "GET" || url.origin !== self.location.origin || APP_PATHS.indexOf(url.pathname) === -1) {
     return;
   }
 
   event.respondWith(
     fetch(request).then(function(response) {
-      if (response.ok) {
-        var copy = response.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
-          return cache.put(APP_PATH, copy);
-        });
+      if (!response.ok) {
+        return response;
       }
-      return response;
+      return caches.open(CACHE_NAME).then(function(cache) {
+        return cache.put(url.pathname, response.clone()).then(function() {
+          return response;
+        });
+      });
     }).catch(function() {
-      return caches.match(APP_PATH);
+      return caches.match(url.pathname);
     })
   );
 });

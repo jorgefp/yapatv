@@ -16,7 +16,6 @@ document.documentElement.setAttribute("data-vista",m?m[1]:(tv?"tv":(an?"android"
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://yapatv.pages.dev/">
 <meta property="og:site_name" content="YapaTV">
 <meta property="og:type" content="website">
@@ -105,6 +104,11 @@ footer p{margin:0;color:var(--blanco);font-weight:700;font-size:18px}
 .per a.wa{color:var(--noche);font-weight:700;font-size:15px}
 @media(max-width:860px){.dl2,.donde,.pers{grid-template-columns:1fr}}
 .cta{display:flex;gap:12px;flex-wrap:wrap}.cta .btn{font-size:18px}
+.descarga-opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.descarga-opciones .btn{width:100%;text-align:center}
+.descargas{padding:28px 0 0}
+.descargas h2{margin-bottom:18px}
+@media(max-width:860px){.descarga-opciones{grid-template-columns:1fr}}
 .dl2{grid-template-columns:1fr 1fr}
 .auto{font-size:17px;margin:24px 0 0}
 .dcard .urlrow{margin:10px 0 0}.dcard .urlrow .btn{padding:10px 20px;font-size:16px}
@@ -132,30 +136,24 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 <body>
 <header><div class="wrap">
 <a href="#inicio" aria-label="YapaTV, inicio"><img src="assets/logo-horizontal.svg" alt="YapaTV" height="42"></a>
-<nav><a href="#que-es">¿Qué es?</a><a href="#canales">Para canales</a><a href="#donde">Dónde estamos</a><a href="#contacto">Contacto</a><button class="btn" type="button" data-pwa-install style="padding:10px 20px;font-size:16px">Instalar</button></nav>
+<nav><a href="#que-es">¿Qué es?</a><a href="#canales">Para canales</a><a href="#donde">Dónde estamos</a><a href="#contacto">Contacto</a><a class="btn" href="#descargas" style="padding:10px 20px;font-size:16px">Descargas</a></nav>
 </div></header>
 <main id="inicio">
-<section class="dlb vand"><div class="wrap">
-<h1>Instala YAPA Tv en tu celular</h1>
-<button class="btn big" type="button" data-pwa-install>Instalar YAPA Tv</button>
-<p class="nota" data-pwa-status role="status" aria-live="polite"></p>
-<a class="mas" href="#que-es">Conoce más sobre YapaTV ↓</a>
-</div></section>
-<section class="dlb vtv"><div class="wrap">
-<h1>Descarga YapaTV en tu TV</h1>
-<a class="btn big" data-apk="tv" aria-disabled="true" href="#inicio" onclick="return false">Descargar para Android TV</a>
-<p class="nota" data-nota="tv">Disponible desde el lanzamiento, el 1 de diciembre de 2026.</p>
-<ol class="tvs"><li><span>Pulsa el botón amarillo.</span></li><li><span>Cuando termine, elige <b>Instalar</b>.</span></li><li><span>Abre YapaTV desde tus aplicaciones.</span></li></ol>
-<p class="nota">Si el TV te lo pide, activa <b>Apps de fuentes desconocidas</b> en Ajustes.</p>
-<p class="nota">Dirección corta para escribir en Downloader: <span class="k">yapatv.pages.dev/tvapk</span></p>
+<section class="descargas" id="descargas"><div class="wrap">
+<h2>Descargas</h2>
+<div class="descarga-opciones">
+<button class="btn" type="button" data-tv-apk>Descarga para Android Tv</button>
+<a class="btn azul" href="/celular">Descarga para Celular</a>
+<a class="btn azul" href="/computadora">Descarga para Computadora</a>
+</div>
+<p class="auto" data-tv-apk-status role="status" aria-live="polite"></p>
+<p class="auto">La APK para Android Tv estará disponible próximamente. Para celular y computadora, elige una versión y luego pulsa Instalar en su pantalla.</p>
 </div></section>
 <div class="hero"><div class="wrap">
 <div>
 <div class="badges"><span class="badge b">Hecho en Oruro, Bolivia</span></div>
 <h1>La tele boliviana en vivo, en tu bolsillo</h1>
 <p>Canales legales, sin antena, con bajo consumo y funcionando con internet móvil.</p>
-<div class="vpc"><div class="cta"><button class="btn" type="button" data-pwa-install>Instalar YAPA Tv</button><a class="btn azul" data-apk="tv" aria-disabled="true" href="#inicio" onclick="return false">Descargar para Android TV</a></div>
-<p class="auto" data-pwa-status role="status" aria-live="polite"></p></div>
 </div>
 <div class="panel"><h2>Lanzamiento oficial</h2><div class="pill">1 de diciembre de 2026</div>
 <div class="count" role="timer" aria-live="off"><div><b id="d">--</b><span>días</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div></div></div>
