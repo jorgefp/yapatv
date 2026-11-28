@@ -1,5 +1,6 @@
 (function() {
   var appName = document.body.getAttribute("data-app-name");
+  var waitAfterInstall = document.body.hasAttribute("data-wait-after-install");
   var button = document.querySelector("[data-pwa-install]");
   var progressPanel = document.querySelector("[data-progress-panel]");
   var downloadMessage = document.querySelector("[data-download-message]");
@@ -36,9 +37,16 @@
   function finishInstallation() {
     installed = true;
     installPrompt = null;
-    downloadMessage.hidden = true;
     stopTimer();
     progressPanel.hidden = false;
+    if (waitAfterInstall) {
+      downloadMessage.hidden = false;
+      progress.removeAttribute("value");
+      button.hidden = true;
+      status.textContent = "Espere mientras se descarga";
+      return;
+    }
+    downloadMessage.hidden = true;
     progress.value = 100;
     button.hidden = true;
     status.textContent = "¡" + appName + " se instaló! Gracias por instalarla.";
