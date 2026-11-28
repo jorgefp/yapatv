@@ -15,6 +15,7 @@ h1{display:none;margin:0}
 .install-panel p{margin:0 0 12px}
 .install-panel button{width:100%;padding:12px 16px;border:0;border-radius:12px;background:#F4D531;color:#0B2A4A;font:700 16px system-ui,sans-serif;cursor:pointer}
 .install-progress{margin-top:12px}
+.download-message{font-size:clamp(1.5rem,5vw,2rem);font-weight:700;line-height:1.15;text-align:center;color:#0B2A4A}
 .install-progress progress{width:100%;height:18px}
 .install-progress small{display:block;color:#40566d}
 @media (display-mode:standalone){h1{display:block}.install-panel{display:none}}
@@ -27,6 +28,7 @@ h1{display:none;margin:0}
 <p>Al instalarla, aparecerá como una aplicación y abrirá directamente esta pantalla.</p>
 <button type="button" data-pwa-install>Instalar YAPA Tv Celular</button>
 <div class="install-progress" data-progress-panel hidden>
+<p class="download-message" data-download-message hidden>Espere mientras se descarga</p>
 <progress max="100" value="0" data-progress aria-label="Progreso de instalación"></progress>
 <p data-install-status role="status" aria-live="polite"></p>
 <small>El navegador no informa un porcentaje de descarga; la barra indica que la instalación está en curso.</small>
