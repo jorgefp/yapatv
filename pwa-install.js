@@ -46,8 +46,8 @@
 
   function showManualInstructions() {
     progressPanel.hidden = false;
-    downloadMessage.hidden = true;
-    progress.value = 0;
+    downloadMessage.hidden = false;
+    progress.removeAttribute("value");
     status.textContent = /Android/i.test(navigator.userAgent || "")
       ? "Abre el menú de Chrome y elige “Instalar aplicación” o “Añadir a pantalla de inicio”."
       : "Abre el menú del navegador y elige “Instalar aplicación” (Chrome) o “Aplicaciones > Instalar este sitio como aplicación” (Edge).";
