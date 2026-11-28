@@ -1,9 +1,11 @@
 (function() {
   var appName = document.body.getAttribute("data-app-name");
-  var waitAfterInstall = document.body.hasAttribute("data-wait-after-install");
+  var showOpenAfterInstall = document.body.hasAttribute("data-show-open-after-install");
   var button = document.querySelector("[data-pwa-install]");
+  var openAppLink = document.querySelector("[data-open-app]");
   var progressPanel = document.querySelector("[data-progress-panel]");
   var downloadMessage = document.querySelector("[data-download-message]");
+  var progressNote = document.querySelector("[data-progress-note]");
   var progress = document.querySelector("[data-progress]");
   var status = document.querySelector("[data-install-status]");
   var installPrompt = null;
@@ -39,11 +41,14 @@
     installPrompt = null;
     stopTimer();
     progressPanel.hidden = false;
-    if (waitAfterInstall) {
+    if (showOpenAfterInstall) {
       downloadMessage.hidden = false;
-      progress.removeAttribute("value");
+      downloadMessage.textContent = "¡" + appName + " ya se instaló!";
+      progress.value = 100;
       button.hidden = true;
-      status.textContent = "Espere mientras se descarga";
+      status.textContent = "¿Quieres abrirla?";
+      progressNote.textContent = "Instalación completada.";
+      openAppLink.hidden = false;
       return;
     }
     downloadMessage.hidden = true;
