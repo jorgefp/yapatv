@@ -1,10 +1,10 @@
 {
-  "id": "/app.html",
+  "id": "/app",
   "name": "YAPA Tv",
   "short_name": "YAPA Tv",
   "description": "Hola mundo",
   "lang": "es",
-  "start_url": "/app.html",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#E9F5FF",
