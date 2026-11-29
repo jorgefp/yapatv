@@ -1,7 +1,7 @@
 {
   "id": "/celular",
-  "name": "YAPA Tv Celular",
-  "short_name": "YAPA Celular",
+  "name": "YAPA Tv",
+  "short_name": "YAPA Tv",
   "description": "YAPA Tv para celulares",
   "lang": "es",
   "start_url": "/celular",

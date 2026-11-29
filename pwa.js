@@ -22,7 +22,7 @@
       installed = true;
       installPrompt = null;
       cellularButton.disabled = true;
-      cellularStatus.textContent = "YAPA Tv Celular se instaló correctamente.";
+      cellularStatus.textContent = "YAPA Tv se instaló correctamente.";
     });
 
     cellularButton.addEventListener("click", function() {
@@ -32,7 +32,7 @@
       }
 
       if (installed) {
-        cellularStatus.textContent = "YAPA Tv Celular ya está instalada. Ábrela desde tu pantalla de inicio.";
+        cellularStatus.textContent = "YAPA Tv ya está instalada. Ábrela desde tu pantalla de inicio.";
         return;
       }
 
@@ -62,12 +62,12 @@
           cellularButton.disabled = false;
           cellularStatus.textContent = "Instalación cancelada. Puedes volver a intentarlo.";
         }).catch(function(error) {
-          console.error("No se pudo completar la instalación de YAPA Tv Celular:", error);
+          console.error("No se pudo completar la instalación de YAPA Tv:", error);
           cellularButton.disabled = false;
           cellularStatus.textContent = "No se pudo abrir la instalación. Usa el menú del navegador.";
         });
       } catch (error) {
-        console.error("No se pudo abrir la instalación de YAPA Tv Celular:", error);
+        console.error("No se pudo abrir la instalación de YAPA Tv:", error);
         cellularButton.disabled = false;
         cellularStatus.textContent = "No se pudo abrir la instalación. Usa el menú del navegador.";
       }

@@ -1,7 +1,7 @@
 {
   "id": "/computadora",
-  "name": "YAPA Tv Computadora",
-  "short_name": "YAPA Computadora",
+  "name": "YAPA Tv",
+  "short_name": "YAPA Tv",
   "description": "YAPA Tv para computadoras",
   "lang": "es",
   "start_url": "/computadora",
