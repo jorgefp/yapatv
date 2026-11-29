@@ -7,9 +7,8 @@
 <link rel="manifest" href="/manifest-celular.webmanifest">
 <title>YAPA Tv</title>
 <style>
-html,body{width:100%;height:100%;margin:0}
+html,body{min-height:100%;margin:0}
 body{display:grid;place-items:center;background:#E9F5FF;color:#0B2A4A;font:700 2rem system-ui,sans-serif}
-h1{display:none;margin:0}
 .install-panel{width:calc(100% - 32px);max-width:480px;margin:auto;padding:20px;border-radius:20px;background:#fff;box-shadow:0 4px 24px #0B2A4A22;font:400 16px/1.5 system-ui,sans-serif}
 .install-panel h2{margin:0 0 8px;font-size:20px}
 .install-panel p{margin:0 0 12px}
@@ -19,11 +18,25 @@ h1{display:none;margin:0}
 .download-message{font-size:clamp(1.5rem,5vw,2rem);font-weight:700;line-height:1.15;text-align:center;color:#0B2A4A}
 .install-progress progress{width:100%;height:18px}
 .install-progress small{display:block;color:#40566d}
-@media (display-mode:standalone){h1{display:block}.install-panel{display:none}}
+[hidden]{display:none!important}
+.device-dashboard{box-sizing:border-box;width:min(100% - 32px,760px);margin:16px auto;padding:24px 0;font:400 16px/1.5 system-ui,sans-serif}
+.device-dashboard header{margin-bottom:20px}
+.device-dashboard h1{margin:0;color:#0B2A4A;font-size:clamp(28px,7vw,38px)}
+.device-dashboard header p{margin:4px 0 0;color:#40566d}
+.device-grid{display:grid;gap:14px}
+.device-card{min-width:0;padding:18px;border-radius:18px;background:#fff;box-shadow:0 4px 24px #0B2A4A16}
+.device-card h2{margin:0 0 12px;font-size:18px}
+.device-card p{margin:8px 0;overflow-wrap:anywhere}
+.device-card ul{margin:8px 0;padding-left:20px}
+.device-card small{display:block;margin-top:12px;color:#40566d}
+.device-card button{padding:9px 14px;border:0;border-radius:10px;background:#F4D531;color:#0B2A4A;font:700 14px system-ui,sans-serif}
+@media(min-width:640px){.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.standalone{display:block;min-height:100vh;background:#E9F5FF;font:400 16px/1.5 system-ui,sans-serif}
+body.standalone .install-panel{display:none}
+body.standalone .device-dashboard{display:block}
 </style>
 </head>
 <body data-app-name="YAPA Tv" data-show-open-after-install>
-<h1>Hola Mundo</h1>
 <section class="install-panel" aria-labelledby="install-title">
 <h2 id="install-title">Instala YAPA Tv</h2>
 <p>Al instalarla, aparecerá como una aplicación y abrirá directamente esta pantalla.</p>
@@ -36,6 +49,49 @@ h1{display:none;margin:0}
 <small data-progress-note>El navegador no informa un porcentaje de descarga; la barra indica que la instalación está en curso.</small>
 </div>
 </section>
+<main class="device-dashboard" data-device-dashboard hidden>
+<header>
+<h1>YAPA Tv</h1>
+<p>Información del dispositivo</p>
+</header>
+<div class="device-grid">
+<section class="device-card" aria-labelledby="processor-title">
+<h2 id="processor-title">Procesador</h2>
+<p><strong>Modelo:</strong> <span data-processor-model>Consultando…</span></p>
+<p><strong>Núcleos lógicos disponibles:</strong> <span data-processor-cores>Consultando…</span></p>
+</section>
+<section class="device-card" aria-labelledby="decoder-title">
+<h2 id="decoder-title">Decodificación de video</h2>
+<ul data-video-decoders><li>Consultando formatos compatibles…</li></ul>
+<small>El navegador no informa cuántos decodificadores físicos existen ni cuántos pueden funcionar a la vez. La eficiencia es una estimación del navegador.</small>
+</section>
+<section class="device-card" aria-labelledby="memory-title">
+<h2 id="memory-title">Memoria RAM</h2>
+<p><strong>Estimación del navegador:</strong> <span data-memory>Consultando…</span></p>
+<small>Por privacidad, no se puede leer con exactitud la RAM total ni la memoria disponible del dispositivo.</small>
+</section>
+<section class="device-card" aria-labelledby="storage-title">
+<h2 id="storage-title">Almacenamiento</h2>
+<p data-storage>Consultando espacio de almacenamiento del navegador…</p>
+<small>Este dato corresponde al espacio asignado a los datos del sitio, no al almacenamiento libre total del teléfono.</small>
+</section>
+<section class="device-card" aria-labelledby="connection-title">
+<h2 id="connection-title">Conexión</h2>
+<p><strong>Estado:</strong> <span data-online-status>Consultando…</span></p>
+<p><strong>Tipo:</strong> <span data-connection-type>No disponible</span></p>
+<p><strong>Calidad estimada:</strong> <span data-connection-quality>No disponible</span></p>
+<small>El navegador puede ocultar si la conexión usa Wi-Fi o datos móviles.</small>
+</section>
+<section class="device-card" aria-labelledby="ip-title">
+<h2 id="ip-title">Direcciones IP</h2>
+<p><strong>IP pública:</strong> <span data-public-ip>Consultando…</span></p>
+<p><strong>IP privada:</strong> <span data-private-ip>No disponible en la PWA</span></p>
+<small>El navegador protege la IP privada. Para consultar la IP pública, se solicita a api64.ipify.org, un servicio externo que recibe esa solicitud.</small>
+<button type="button" data-refresh-public-ip>Actualizar IP pública</button>
+</section>
+</div>
+</main>
 <script src="/pwa-install.js"></script>
+<script src="/pwa-device-info.js"></script>
 </body>
 </html>
