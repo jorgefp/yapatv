@@ -1,5 +1,5 @@
-var CACHE_NAME = "yapatv-pwa-v3";
-var APP_PATHS = ["/app", "/celular", "/computadora"];
+var CACHE_NAME = "yapatv-pwa-v4";
+var APP_PATHS = ["/app", "/celular", "/computadora", "/pwa-device-info.js"];
 
 self.addEventListener("install", function(event) {
   event.waitUntil(
