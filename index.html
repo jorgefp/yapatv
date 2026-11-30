@@ -13,7 +13,6 @@ document.documentElement.setAttribute("data-vista",m?m[1]:(tv?"tv":(an?"android"
 <title>YapaTV · La tele boliviana en vivo</title>
 <meta name="description" content="Canales bolivianos legales en vivo, sin antena y con poco consumo de datos. Hecho en Oruro, Bolivia.">
 <meta name="theme-color" content="#2087E7">
-<link rel="manifest" href="/manifest-celular.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -105,8 +104,9 @@ footer p{margin:0;color:var(--blanco);font-weight:700;font-size:18px}
 .per a.wa{color:var(--noche);font-weight:700;font-size:15px}
 @media(max-width:860px){.dl2,.donde,.pers{grid-template-columns:1fr}}
 .cta{display:flex;gap:12px;flex-wrap:wrap}.cta .btn{font-size:18px}
-.descarga-opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.descarga-opciones .btn{width:100%;text-align:center}
+.descarga-opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
+.descarga-opciones .btn{width:100%;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.descarga-icon{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .descargas{padding:28px 0 0}
 .descargas h2{margin-bottom:18px}
 @media(max-width:860px){.descarga-opciones{grid-template-columns:1fr}}
@@ -143,13 +143,17 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 <section class="descargas" id="descargas"><div class="wrap">
 <h2>Descargas</h2>
 <div class="descarga-opciones">
-<button class="btn" type="button" data-tv-apk>Descarga para Android Tv</button>
-<button class="btn" type="button" data-cellular-install>Descarga para Celular</button>
-<a class="btn" href="/computadora">Descarga para Computadora</a>
+<a class="btn" href="https://github.com/jorgefp/yapatvandroid/releases/latest/download/YAPATvMobile.apk" data-cellular-apk>
+<svg class="descarga-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="4"></rect><path d="M20 9h8M21 38h6"></path></svg>
+<span>Descarga para Celular</span>
+</a>
+<button class="btn" type="button" data-tv-apk>
+<svg class="descarga-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="26" rx="3"></rect><path d="M17 44h14M24 39v5M17 4l7 7 7-7"></path></svg>
+<span>Descarga para Android Tv</span>
+</button>
 </div>
 <p class="auto" data-tv-apk-status role="status" aria-live="polite"></p>
-<p class="auto" data-cellular-install-status role="status" aria-live="polite"></p>
-<p class="auto">La APK para Android Tv estará disponible próximamente. La instalación en celular se solicita desde este botón; para computadora, elige su versión y sigue las instrucciones del navegador.</p>
+<p class="auto">La APK para Android Tv estará disponible próximamente. La descarga para celular ofrece la última versión publicada en GitHub.</p>
 </div></section>
 <div class="hero"><div class="wrap">
 <div>
