@@ -22,16 +22,16 @@ document.documentElement.setAttribute("data-vista",m?m[1]:(tv?"tv":(an?"android"
 <meta property="og:url" content="https://yapatv.pages.dev/">
 <meta property="og:locale" content="es_BO">
 <meta property="og:title" content="YapaTV · La tele boliviana en vivo">
-<meta property="og:description" content="Canales bolivianos legales, gratis y en vivo. App para Android y Android TV. Lanzamiento: 1 de diciembre de 2026.">
-<meta property="og:image" content="https://yapatv.pages.dev/assets/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:description" content="YAPA Tv ya está funcionando. Descarga la app para Android y disfruta la televisión boliviana en vivo.">
+<meta property="og:image" content="https://yapatv.pages.dev/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YapaTV, la tele boliviana en vivo. Lanzamiento el 1 de diciembre de 2026.">
+<meta property="og:image:alt" content="Logotipo de YapaTV, la tele boliviana en vivo.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="YapaTV · La tele boliviana en vivo">
-<meta name="twitter:description" content="Canales bolivianos legales, gratis y en vivo. App para Android y Android TV. Lanzamiento: 1 de diciembre de 2026.">
-<meta name="twitter:image" content="https://yapatv.pages.dev/assets/og-image.jpg">
+<meta name="twitter:description" content="YAPA Tv ya está funcionando. Descarga la app para Android y disfruta la televisión boliviana en vivo.">
+<meta name="twitter:image" content="https://yapatv.pages.dev/assets/og-image.png">
 <meta name="apple-mobile-web-app-title" content="YapaTV">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,13 +53,8 @@ nav a:hover{color:var(--azul)}
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .badge{background:var(--amarillo);color:var(--noche);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:99px}
 .badge.b{background:var(--blanco)}
-.hero{padding:56px 0 64px}.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.hero{padding:56px 0 64px}.hero .wrap{display:block}
 .hero h1{font-size:clamp(36px,5.2vw,60px)}.hero p{font-size:21px;margin:18px 0 28px;max-width:520px}
-.panel{background:var(--azul);border-radius:32px;padding:32px;text-align:center}
-.panel h2{color:#fff;font-size:26px;margin-bottom:6px}.panel .pill{display:inline-block;background:var(--amarillo);color:var(--noche);font-weight:700;border-radius:99px;padding:4px 16px;margin-bottom:22px}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.count div{background:var(--cielo);border-radius:20px;padding:16px 4px}
-.count b{display:block;font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1}.count span{font-size:15px;font-weight:700}
 .stats{background:var(--noche);color:var(--cielo);padding:36px 0}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
 .stats b{display:block;font-family:Poppins,sans-serif;font-weight:800;font-size:34px;color:var(--amarillo)}
 section{padding:72px 0}section h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}.lead{font-size:20px;max-width:640px;margin:0 0 36px}
@@ -182,8 +177,6 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 <h1>La tele boliviana en vivo, en tu bolsillo</h1>
 <p>Canales legales, sin antena, con bajo consumo y funcionando con internet móvil.</p>
 </div>
-<div class="panel"><h2>Lanzamiento oficial</h2><div class="pill">1 de diciembre de 2026</div>
-<div class="count" role="timer" aria-live="off"><div><b id="d">--</b><span>días</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div></div></div>
 </div></div>
 <div class="stats"><div class="wrap">
 <div><b>60+</b>canales iniciales</div><div><b>1080p</b>Full HD</div><div><b>Sin antena</b>ahorra datos y equipos</div><div><b>0 Bs</b>para el espectador</div>
@@ -229,13 +222,6 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 </main>
 <footer><div class="wrap"><img src="assets/logo-horizontal-fondo-azul.svg" alt="YapaTV" height="40"><p>© 2026 YapaTV · Hecho en Oruro, Bolivia · Todos los derechos reservados.</p></div></footer>
 <script>
-const T=new Date("2026-12-01T00:00:00-04:00").getTime();
-function tick(){let t=Math.max(0,T-Date.now());const p=(n)=>String(n).padStart(2,"0");
-document.getElementById("d").textContent=Math.floor(t/864e5);
-document.getElementById("h").textContent=p(Math.floor(t/36e5)%24);
-document.getElementById("m").textContent=p(Math.floor(t/6e4)%60);
-document.getElementById("s").textContent=p(Math.floor(t/1e3)%60);}
-tick();setInterval(tick,1000);
 const MAIL="pozokoni32@gmail.com";
 function enviar(id,asunto){document.getElementById(id).addEventListener("submit",function(e){e.preventDefault();
 const d=new FormData(this);let b="";for(const [k,v] of d.entries())b+=k+": "+v+"\n";
