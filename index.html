@@ -11,7 +11,7 @@ document.documentElement.setAttribute("data-vista",m?m[1]:(tv?"tv":(an?"android"
 }catch(e){}})();
 </script>
 <title>YapaTV · La tele boliviana en vivo</title>
-<meta name="description" content="Canales bolivianos legales en vivo, sin antena y con poco consumo de datos. Hecho en Oruro, Bolivia.">
+<meta name="description" content="YAPA Tv ya funciona: descarga la APK para Android, disfruta Picture-in-Picture y recibe avisos de nuevas versiones. Próximamente en Google Play.">
 <meta name="theme-color" content="#2087E7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -110,6 +110,15 @@ footer p{margin:0;color:var(--blanco);font-weight:700;font-size:18px}
 .descargas{padding:28px 0 0}
 .descargas h2{margin-bottom:18px}
 @media(max-width:860px){.descarga-opciones{grid-template-columns:1fr}}
+.app-launch{margin:0 0 24px;padding:24px;border-radius:24px;background:var(--noche);color:#fff}
+.app-launch h2{margin:0 0 10px;color:var(--amarillo);font-size:clamp(28px,5vw,42px)}
+.app-launch>p{margin:0;font-size:19px}
+.app-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.app-highlights li{padding:12px 14px;border-radius:14px;background:#ffffff12}
+.app-note{margin-top:18px!important;font-size:15px!important;color:#e5f2ff}
+.download-note{margin-top:14px!important;font-size:16px}
+.apk-notice{margin:18px 0 0;padding:16px 18px;border-left:5px solid var(--amarillo);border-radius:8px;background:#fff;color:var(--noche);font-size:16px}
+@media(max-width:600px){.app-launch{padding:20px}.app-highlights{grid-template-columns:1fr}}
 .dl2{grid-template-columns:1fr 1fr}
 .auto{font-size:17px;margin:24px 0 0}
 .dcard .urlrow{margin:10px 0 0}.dcard .urlrow .btn{padding:10px 20px;font-size:16px}
@@ -141,19 +150,31 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 </div></header>
 <main id="inicio">
 <section class="descargas" id="descargas"><div class="wrap">
+<div class="app-launch">
+<h2>¡YAPA Tv ya está funcionando!</h2>
+<p>La aplicación para Android ya está lista. Descárgala hoy y empieza a disfrutar la televisión boliviana en tu celular.</p>
+<ul class="app-highlights">
+<li><strong>Desde Android 6.0 (Marshmallow):</strong> compatible con muchos celulares desde 2015; la compatibilidad final depende del fabricante y del modelo.</li>
+<li><strong>Picture-in-Picture:</strong> en Android 8.0 o posterior y dispositivos compatibles, sigue mirando en una ventana flotante mientras respondes mensajes, revisas tus redes o usas otra aplicación.</li>
+<li><strong>Avisos de nuevas versiones:</strong> recibirás un aviso en la aplicación cuando haya una actualización disponible.</li>
+<li><strong>Siempre creciendo:</strong> YAPA Tv seguirá actualizándose con mejoras y nuevas funciones para sorprenderte.</li>
+</ul>
+<p class="app-note">Próximamente también estaremos en Google Play para que puedas obtener la aplicación desde la tienda oficial.</p>
+</div>
 <h2>Descargas</h2>
 <div class="descarga-opciones">
 <a class="btn" href="https://github.com/jorgefp/yapatvandroid/releases/latest/download/YAPATvMobile.apk" data-cellular-apk>
 <svg class="descarga-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="4"></rect><path d="M20 9h8M21 38h6"></path></svg>
 <span>Descarga para Celular</span>
 </a>
-<button class="btn" type="button" data-tv-apk>
+<a class="btn" href="https://github.com/jorgefp/yapatvandroid/releases/latest/download/YAPATvMobile.apk" data-tv-apk>
 <svg class="descarga-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="26" rx="3"></rect><path d="M17 44h14M24 39v5M17 4l7 7 7-7"></path></svg>
 <span>Descarga para Android Tv</span>
-</button>
+<small>Por ahora, descarga la misma APK para celular. La versión para Android TV llegará próximamente.</small>
+</a>
 </div>
-<p class="auto" data-tv-apk-status role="status" aria-live="polite"></p>
-<p class="auto">La APK para Android Tv estará disponible próximamente. La descarga para celular ofrece la última versión publicada en GitHub.</p>
+<p class="download-note">El botón descarga la última versión publicada de YAPA Tv para Android.</p>
+<p class="apk-notice"><strong>Nota de instalación:</strong> si Android muestra un aviso sobre instalar aplicaciones desconocidas, es la protección estándar para instalaciones fuera de Play Store. Permite la instalación solo para el navegador desde el que descargaste la APK y comprueba que el enlace sea el oficial de YAPA Tv. ¡Próximamente también estaremos en Google Play!</p>
 </div></section>
 <div class="hero"><div class="wrap">
 <div>
