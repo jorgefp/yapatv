@@ -79,7 +79,7 @@
       return;
     }
 
-    if (!window.isSecureContext) {
+    if (window.isSecureContext === false) {
       progressPanel.hidden = false;
       downloadMessage.hidden = true;
       progress.value = 0;

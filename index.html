@@ -38,6 +38,37 @@ document.documentElement.setAttribute("data-vista",m?m[1]:(tv?"tv":(an?"android"
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Nunito:wght@400;700&display=swap">
 <style>
 :root{--cielo:#E9F5FF;--azul:#2087E7;--amarillo:#F4D531;--noche:#0B2A4A;--blanco:#fff}
+body{color:#0B2A4A;background:#E9F5FF}
+a{color:#2087E7}
+header{background:#fff}
+nav a{color:#0B2A4A}
+.btn{background:#F4D531;color:#0B2A4A}
+.btn.azul{background:#2087E7;color:#fff}
+.badge{background:#F4D531;color:#0B2A4A}
+.badge.b,.card,.step,form,.dcard{background:#fff}
+.stats,.canales,.dcard.tv,.app-launch{background:#0B2A4A;color:#E9F5FF}
+.stats b{color:#F4D531}
+.canales li:before,.dcard li:before,.k{background:#F4D531;color:#0B2A4A}
+.ico{background:#2087E7}
+.ico svg{stroke:#E9F5FF}
+form{color:#0B2A4A}
+input,select,textarea{display:block}
+input,select,textarea,.per a.tel,.per a.wa{color:#0B2A4A}
+footer{background:#2087E7}
+footer p,.app-launch{color:#fff}
+.app-launch h2{color:#F4D531}
+.app-highlights li{background:rgba(255,255,255,.07)}
+.apk-notice{border-color:#F4D531;color:#0B2A4A}
+.stats .wrap,.cards,.steps,.canales .wrap,form,label,.contacto .wrap,.dl2,.donde,.pers,.ico,.num,.dcard li:before,.av,.descarga-opciones,.app-highlights,.vtv ol.tvs{display:block}
+.hero h1{font-size:36px}
+section h2{font-size:30px}
+.url{font-size:22px}
+.app-launch h2{font-size:28px}
+.dlb h1{font-size:30px}
+.vtv{font-size:20px}
+.vtv h1{font-size:34px}
+.vtv .btn.big{font-size:26px}
+.btn:focus,a:focus,input:focus,select:focus,textarea:focus{outline:3px solid #0B2A4A;outline-offset:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;font-family:Nunito,system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--noche);background:var(--cielo)}
 h1,h2,h3,.btn{font-family:Poppins,system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
@@ -221,9 +252,9 @@ html[data-vista=android] .vpc,html[data-vista=tv] .vpc{display:none}
 </main>
 <footer><div class="wrap"><img src="assets/logo-horizontal-fondo-azul.svg" alt="YapaTV" height="40"><p>© 2026 YapaTV · Hecho en Oruro, Bolivia · Todos los derechos reservados.</p></div></footer>
 <script>
-const MAIL="pozokoni32@gmail.com";
+var MAIL="pozokoni32@gmail.com";
 function enviar(id,asunto){document.getElementById(id).addEventListener("submit",function(e){e.preventDefault();
-const d=new FormData(this);let b="";for(const [k,v] of d.entries())b+=k+": "+v+"\n";
+var elements=this.elements,b="",i,field;for(i=0;i<elements.length;i++){field=elements[i];if(!field.name||field.disabled||((field.type==="checkbox"||field.type==="radio")&&!field.checked))continue;b+=field.name+": "+field.value+"\n";}
 location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(asunto)+"&body="+encodeURIComponent(b);});}
 enviar("f1","Solicitud de canal - YapaTV");enviar("f2","Contacto - YapaTV");
 </script>
